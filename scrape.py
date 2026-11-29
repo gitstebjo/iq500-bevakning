@@ -45,6 +45,8 @@ def is_dryer(name):
 # ---------- Elgiganten ----------
 def elgiganten(page):
     page.goto("https://www.elgiganten.se/search?q=siemens%20iq500%20torktumlare", wait_until="domcontentloaded", timeout=60000)
+    if "Security Checkpoint" in page.title() or "Failed to verify your browser" in page.content():
+        raise RuntimeError("Elgiganten blockerar automatiska besök från GitHubs servrar (botskydd) – hoppas över")
     dismiss_cookies(page)
     page.wait_for_selector("li h2 a", state="attached", timeout=45000)
     page.wait_for_timeout(2000)
