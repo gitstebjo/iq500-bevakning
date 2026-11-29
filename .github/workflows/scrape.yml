@@ -2,7 +2,7 @@ name: iQ500-bevakning
 
 on:
   schedule:
-    - cron: "47 * * * *"   # varje timme, ca 20 min före Claudes uppdatering
+    - cron: "47 4-17 * * *"   # UTC; täcker 06:47–18:47 svensk tid både vinter- och sommartid
   workflow_dispatch: {}
 
 permissions:
