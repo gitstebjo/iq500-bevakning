@@ -2,7 +2,7 @@ name: iQ500-bevakning
 
 on:
   schedule:
-    - cron: "47 */2 * * *"   # varannan timme (UTC), ca 20 min före Claudes uppdatering
+    - cron: "47 * * * *"   # varje timme, ca 20 min före Claudes uppdatering
   workflow_dispatch: {}
 
 permissions:
