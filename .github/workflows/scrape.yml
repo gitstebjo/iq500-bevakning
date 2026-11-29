@@ -1,0 +1,39 @@
+name: iQ500-bevakning
+
+on:
+  schedule:
+    - cron: "47 */2 * * *"   # varannan timme (UTC), ca 20 min före Claudes uppdatering
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installera Playwright
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+      - name: Skrapa butikerna
+        run: python scrape.py
+      - name: Spara resultat
+        if: always()
+        run: |
+          [ -f results.json ] || exit 0
+          git config user.name "iq500-bot"
+          git config user.email "iq500-bot@users.noreply.github.com"
+          git add results.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Resultat $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
