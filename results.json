@@ -1,23 +1,7 @@
 {
- "checked": "2026-11-30T17:49:34+00:00",
+ "checked": "2026-12-01T07:00:00+00:00",
  "postcode": "41101",
- "items": [
-  {
-   "id": "pow-4011283",
-   "model": "WQ45G2DBDN",
-   "kg": 9,
-   "store": "Power",
-   "kind": "Rea (ny)",
-   "cond": "Ny, kampanj 18/11-30/11",
-   "price": 8999,
-   "ref": 15999,
-   "url": "https://www.power.se/vitvaror/tvatt-och-torkning/torktumlare/siemens-iq500-wq45g2dbdn-torktumlare/p-4011283/",
-   "stock": "Inte i lager online | Reservera nu i 2 varuhus",
-   "colour": "black",
-   "gbg": "maybe",
-   "gbgNote": "Inte i lager online | Reservera nu i 2 varuhus"
-  }
- ],
+ "items": [],
  "unknown_color": [],
  "errors": [
   "Elgiganten: RuntimeError: Elgiganten blockerar automatiska besök från GitHubs servrar (botskydd) – hoppas över"
