@@ -181,7 +181,9 @@ def main():
     with open("results.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    if out["errors"] and not out["items"]:
+    # Fel bara om en källa som borde fungera (inte Elgigantens kända botskydd) gick sönder.
+    real = [e for e in out["errors"] if "botskydd" not in e]
+    if real:
         sys.exit(1)
 
 
